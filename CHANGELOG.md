@@ -1,0 +1,8 @@
+# Changelog
+
+## 0.1.0
+
+- First release: create, get, list, update and delete posts, attach media from URLs and list channels.
+- Schedule at a date and time, add to the channel queue or publish now.
+- Shows TryPost's own error message when a request is refused.
+- Works with TryPost Cloud and self-hosted TryPost.
