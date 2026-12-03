@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { execFile } from 'node:child_process';
-import { mkdtempSync, writeFileSync } from 'node:fs';
+import { chmodSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { tmpdir } from 'node:os';
@@ -245,6 +245,7 @@ const runWorkflowInN8n = async (apiUrl: string): Promise<Record<string, NodeItem
 			{ id: 'trypost-test', name: 'TryPost test', type: 'trypostApi', data: { apiKey: API_KEY, baseUrl: apiUrl } },
 		]),
 	);
+	chmodSync(workDir, 0o755);
 
 	const { stdout } = await promisify(execFile)(
 		'docker',
@@ -269,7 +270,9 @@ const runWorkflowInN8n = async (apiUrl: string): Promise<Record<string, NodeItem
 			'n8n import:credentials --input=/work/credentials.json && n8n import:workflow --input=/work/workflow.json && n8n execute --id=trypost-node-test --rawOutput',
 		],
 		{ encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 },
-	);
+	).catch((error: { stdout?: string; stderr?: string }) => {
+		throw new Error(`n8n failed:\n${(error.stdout ?? '').slice(-4000)}\n${(error.stderr ?? '').slice(-4000)}`);
+	});
 
 	const json = stdout.slice(stdout.search(/^\{$/m));
 	const run = JSON.parse(json) as {
