@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1
+
+- Published from GitHub Actions through npm trusted publishing, with provenance.
+
 ## 1.0.0
 
 - First release: create, get, list, update and delete posts, attach media from URLs and list channels.
