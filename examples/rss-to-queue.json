@@ -1,0 +1,38 @@
+{
+	"name": "Share new blog posts on social media with TryPost",
+	"nodes": [
+		{
+			"parameters": {
+				"pollTimes": { "item": [{ "mode": "everyHour" }] },
+				"feedUrl": "https://blog.example.com/rss.xml"
+			},
+			"id": "4d9c1f8e-2f3b-4f5e-9a51-1b2c3d4e5f60",
+			"name": "New blog post",
+			"type": "n8n-nodes-base.rssFeedReadTrigger",
+			"typeVersion": 1,
+			"position": [0, 0]
+		},
+		{
+			"parameters": {
+				"resource": "post",
+				"operation": "create",
+				"channelId": "",
+				"content": "={{ $json.title }}\n\n{{ $json.link }}",
+				"status": "scheduled",
+				"scheduleMode": "queue",
+				"queuePosition": "next"
+			},
+			"id": "8a7b6c5d-4e3f-4a2b-9c1d-0e9f8a7b6c5d",
+			"name": "Add to TryPost queue",
+			"type": "@trypost/n8n-nodes-trypost.trypost",
+			"typeVersion": 1,
+			"position": [240, 0]
+		}
+	],
+	"connections": {
+		"New blog post": {
+			"main": [[{ "node": "Add to TryPost queue", "type": "main", "index": 0 }]]
+		}
+	},
+	"settings": { "executionOrder": "v1" }
+}
