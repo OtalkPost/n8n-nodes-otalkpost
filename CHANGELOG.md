@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.2
+
+- The channel and label lists load when the node is used as a tool of the AI Agent.
+
 ## 1.0.1
 
 - Published from GitHub Actions through npm trusted publishing, with provenance.

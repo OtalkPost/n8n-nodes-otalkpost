@@ -1,74 +1,11 @@
 import type { INodeProperties, INodePropertyOptions } from 'n8n-workflow';
-import { throwTryPostApiError } from './errors';
 
 export const channelLoadOptions: INodeProperties['typeOptions'] = {
-	loadOptions: {
-		routing: {
-			request: {
-				method: 'GET',
-				url: '/social-accounts',
-			},
-			output: {
-				postReceive: [
-					throwTryPostApiError,
-					{
-						type: 'rootProperty',
-						properties: {
-							property: 'data',
-						},
-					},
-					{
-						type: 'setKeyValue',
-						properties: {
-							name: '={{ $responseItem.display_name }} ({{ $responseItem.platform }})',
-							value: '={{ $responseItem.id }}',
-						},
-					},
-					{
-						type: 'sort',
-						properties: {
-							key: 'name',
-						},
-					},
-				],
-			},
-		},
-	},
+	loadOptionsMethod: 'getChannels',
 };
 
 export const labelLoadOptions: INodeProperties['typeOptions'] = {
-	loadOptions: {
-		routing: {
-			request: {
-				method: 'GET',
-				url: '/labels',
-			},
-			output: {
-				postReceive: [
-					throwTryPostApiError,
-					{
-						type: 'rootProperty',
-						properties: {
-							property: 'data',
-						},
-					},
-					{
-						type: 'setKeyValue',
-						properties: {
-							name: '={{ $responseItem.name }}',
-							value: '={{ $responseItem.id }}',
-						},
-					},
-					{
-						type: 'sort',
-						properties: {
-							key: 'name',
-						},
-					},
-				],
-			},
-		},
-	},
+	loadOptionsMethod: 'getLabels',
 };
 
 export const mediaUrlValues: INodeProperties[] = [

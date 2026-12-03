@@ -2,6 +2,7 @@ import { NodeConnectionTypes, type INodeType, type INodeTypeDescription } from '
 import { channelDescription } from './resources/channel';
 import { mediaDescription } from './resources/media';
 import { postDescription } from './resources/post';
+import { getChannels, getLabels } from './shared/loadOptions';
 
 export class Trypost implements INodeType {
 	description: INodeTypeDescription = {
@@ -53,5 +54,12 @@ export class Trypost implements INodeType {
 			...mediaDescription,
 			...channelDescription,
 		],
+	};
+
+	methods = {
+		loadOptions: {
+			getChannels,
+			getLabels,
+		},
 	};
 }
