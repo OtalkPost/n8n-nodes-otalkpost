@@ -1,6 +1,6 @@
 {
   "name": "@trypost/n8n-nodes-trypost",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "TryPost is an agentic social media scheduler for planning, writing, and publishing on autopilot with your favorite AI agents.",
   "license": "MIT",
   "homepage": "https://trypost.it",
@@ -17,7 +17,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/trypostit/n8n-nodes-trypost.git"
+    "url": "git+https://github.com/trypostit/n8n-nodes-trypost.git"
   },
   "scripts": {
     "build": "n8n-node build",
