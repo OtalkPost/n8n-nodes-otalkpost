@@ -1,5 +1,5 @@
 {
-	"node": "n8n-nodes-trypost.trypost",
+	"node": "@trypost/n8n-nodes-trypost.trypost",
 	"nodeVersion": "1.0",
 	"codexVersion": "1.0",
 	"categories": ["Marketing & Content"],
