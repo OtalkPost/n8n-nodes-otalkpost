@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0
+## 1.0.0
 
 - First release: create, get, list, update and delete posts, attach media from URLs and list channels.
 - Schedule at a date and time, add to the channel queue or publish now.
