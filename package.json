@@ -1,5 +1,5 @@
 {
-  "name": "n8n-nodes-trypost",
+  "name": "@trypost/n8n-nodes-trypost",
   "version": "0.1.0",
   "description": "TryPost is an agentic social media scheduler for planning, writing, and publishing on autopilot with your favorite AI agents.",
   "license": "MIT",
@@ -28,6 +28,9 @@
     "release": "n8n-node release",
     "prepublishOnly": "n8n-node prerelease",
     "test": "node --test test/*.test.mts"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "files": [
     "dist"

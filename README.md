@@ -52,7 +52,7 @@ Channels and labels are picked from a list loaded from your workspace. The node 
 
 ## Installation
 
-**Self-hosted n8n:** open **Settings > Community Nodes**, select **Install**, enter `n8n-nodes-trypost` and confirm.
+**Self-hosted n8n:** open **Settings > Community Nodes**, select **Install**, enter `@trypost/n8n-nodes-trypost` and confirm.
 
 **n8n Cloud:** the node shows up in the nodes panel once n8n verifies it.
 
