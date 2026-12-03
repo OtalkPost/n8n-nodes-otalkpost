@@ -76,6 +76,28 @@ An API key belongs to one workspace. To post in several workspaces, create one c
 - **Network settings:** some networks need settings to schedule or publish, such as the TikTok privacy level, the Pinterest board or the Discord channel. Send them as JSON in **Network Settings (JSON)**. The [API reference](https://docs.trypost.it) lists them for each network.
 - **Errors:** when TryPost refuses a request, the node shows TryPost's own message, for example `The content is too long for X.`, so you and your agents can fix the input.
 
+## Example workflows
+
+### Share new blog posts
+
+Every hour, read your blog's RSS feed and add each new article to a channel's queue in TryPost.
+
+1. Download [`examples/rss-to-queue.json`](examples/rss-to-queue.json) and import it in n8n (**Workflows > Import from File**).
+2. In **New blog post**, set your feed URL.
+3. In **Add to TryPost queue**, pick your TryPost credential and the channel.
+4. Activate the workflow. TryPost publishes each post at the channel's next free posting time.
+
+### Content calendar from a spreadsheet
+
+1. **Google Sheets > Get Rows** reads a sheet with the columns `channel`, `text` and `date`.
+2. **TryPost > Post > Create** with **Status** set to **Schedule** and **Schedule Mode** set to **At a Date and Time**. Map **Channel Name or ID** to `{{ $json.channel }}` (an ID from **Channel > Get Many**), **Content** to `{{ $json.text }}` and **Scheduled At** to `{{ $json.date }}`.
+
+### AI agent that writes and schedules posts
+
+1. Add an **AI Agent** node with a chat model.
+2. Add the **TryPost** node as one of its tools, with **Post > Create**. Let the model fill **Content** and **Status**.
+3. Ask the agent in plain words, for example: "Write a LinkedIn post about our new feature and add it to the queue."
+
 ## Development
 
 ```bash
